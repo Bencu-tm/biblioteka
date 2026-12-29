@@ -1,0 +1,10 @@
+# Nie kopiuj do obrazu rzeczy, które nie są potrzebne w środku
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+screenshots/
+*.command
+*.md
+*.db
+.git/

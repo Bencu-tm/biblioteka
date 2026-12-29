@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Rejestracja{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>Załóż konto</h1>
+  <p class="subtitle">Konto jest potrzebne, aby czytać PDF-y książek.</p>
+
+  <form method="post" action="{{ url_for('register', next=request.args.get('next')) }}">
+    <label for="username">Nazwa użytkownika</label>
+    <input id="username" name="username" type="text" minlength="3" required autofocus>
+
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" required>
+
+    <label for="password">Hasło (min. 6 znaków)</label>
+    <input id="password" name="password" type="password" minlength="6" required>
+
+    <label for="confirm">Powtórz hasło</label>
+    <input id="confirm" name="confirm" type="password" minlength="6" required>
+
+    <button class="btn btn-primary btn-block" type="submit">Utwórz konto</button>
+  </form>
+
+  <p class="form-footer">Masz już konto? <a href="{{ url_for('login') }}">Zaloguj się</a></p>
+</div>
+{% endblock %}

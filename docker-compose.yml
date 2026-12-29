@@ -1,0 +1,52 @@
+# ============================================================
+#  Biblioteka — docker-compose
+#
+#  Uruchomienie:
+#     docker compose up -d --build
+#  Stop:
+#     docker compose down
+#  Logi:
+#     docker compose logs -f
+#  Restart po zmianie kodu:
+#     docker compose up -d --build
+#
+#  Strona: http://localhost:8151
+# ============================================================
+
+services:
+  biblioteka:
+    build: .
+    image: biblioteka:latest
+    container_name: biblioteka
+    restart: unless-stopped
+
+    # host:kontener — pod 8151 na Twoim Macu, w środku gunicorn słucha 8000
+    ports:
+      - "8151:8000"
+
+    environment:
+      # Podpisuje ciasteczka sesji. Do testów wystarczy, ale nie trzymaj
+      # tu prawdziwego hasła — to plik w repo.
+      SECRET_KEY: "zmien-mnie-na-losowy-ciag"
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      # Baza na dysku Maca, żeby konta i książki przetrwały
+      # `docker compose down` / przebudowę obrazu.
+      # UWAGA: plik musi istnieć przed pierwszym `up` (jest w projekcie).
+      # Jeśli go skasujesz, Docker utworzy w tym miejscu KATALOG i aplikacja padnie —
+      # wtedy usuń ten wpis w volumes albo odtwórz plik.
+      - ./biblioteka.db:/app/biblioteka.db
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/').status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+# ------------------------------------------------------------
+#  Wariant BEZ zapisywania bazy (dane giną po `down`):
+#  usuń całą sekcję `volumes:` powyżej. Baza i tak powstanie
+#  w kontenerze przy pierwszym starcie (init_db w app.py).
+# ------------------------------------------------------------

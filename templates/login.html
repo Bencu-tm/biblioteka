@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Logowanie{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>Logowanie</h1>
+  <p class="subtitle">Zaloguj się, aby uzyskać dostęp do PDF-ów książek.</p>
+
+  <form method="post" action="{{ url_for('login', next=request.args.get('next')) }}">
+    <label for="username">Nazwa użytkownika</label>
+    <input id="username" name="username" type="text" required autofocus>
+
+    <label for="password">Hasło</label>
+    <input id="password" name="password" type="password" required>
+
+    <button class="btn btn-primary btn-block" type="submit">Zaloguj się</button>
+  </form>
+
+  <p class="form-footer">Nie masz konta? <a href="{{ url_for('register') }}">Zarejestruj się</a></p>
+</div>
+{% endblock %}

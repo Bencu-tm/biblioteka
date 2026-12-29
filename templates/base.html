@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Biblioteka{% endblock %} — Ksiegarnia online</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">📚 Biblioteka</a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Katalog</a>
+      <a href="{{ url_for('title_page') }}">Strona tytułowa</a>
+      {% if user %}
+        <span class="nav-user">Zalogowano: <strong>{{ user.username }}</strong></span>
+        <a class="btn btn-outline" href="{{ url_for('logout') }}">Wyloguj</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Zaloguj się</a>
+        <a class="btn btn-outline" href="{{ url_for('register') }}">Załóż konto</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ============================================================
+     STOPKA — TUTAJ WPISZ SWÓJ TEKST (możesz dać kilka wierszy).
+     Zasada: edytuj tylko tekst pomiędzy > a <, nie kasuj znaczników <p>.
+     ============================================================ #}
+  <footer class="footer">
+    <p>Jakub Pęksyk, Mateusz Rosłaniec · WEL24EZ1N1 · 2026</p>
+    <p class="footer-small">Projekt wykonany w ramach zajęć — Projektowanie aplikacji sieciowych</p>
+  </footer>
+</body>
+</html>

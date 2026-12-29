@@ -1,0 +1,14 @@
+# Środowisko wirtualne i cache Pythona
+venv/
+__pycache__/
+*.pyc
+
+# Pliki systemowe macOS
+.DS_Store
+
+# Baza danych z lokalnymi kontami (nie trafia do repo)
+biblioteka.db
+
+# Pliki prywatne / robocze
+komendy do wywołania.docx
+poprawka-czcionki.command

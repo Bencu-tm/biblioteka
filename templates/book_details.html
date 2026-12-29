@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb"><a href="{{ url_for('index') }}">Katalog</a> / {{ book.title }}</nav>
+
+<section class="book-details">
+  <img class="cover cover-lg" src="{{ url_for('static', filename=book.cover) }}" alt="Okładka: {{ book.title }}">
+
+  <div class="book-info">
+    <h1>{{ book.title }}</h1>
+    <p class="author">{{ book.author }}</p>
+    <p class="meta">Rok wydania: {{ book.year }} · Liczba stron PDF: {{ book.pages }} · Cena: <strong>{{ book.price }}</strong></p>
+    <p class="description">{{ book.description }}</p>
+    <button class="btn btn-primary" type="button" onclick="alert('Dodano do koszyka (demo)')">Dodaj do koszyka</button>
+  </div>
+</section>
+
+<section class="pdf-section">
+  <h2>Podgląd PDF</h2>
+
+  {% if user %}
+    <p class="pdf-ok">✅ Jesteś zalogowany jako <strong>{{ user.username }}</strong> — oglądasz pełny PDF (3 strony).</p>
+    <iframe class="pdf-frame" src="{{ url_for('book_pdf', book_id=book.id) }}" title="PDF: {{ book.title }}"></iframe>
+  {% else %}
+    <div class="pdf-locked">
+      <img class="pdf-blurred" src="{{ url_for('static', filename='previews/book' ~ book.id ~ '.svg') }}" alt="Zamazany podgląd PDF">
+      <div class="pdf-lock-overlay">
+        <p class="lock-icon">🔒</p>
+        <p>Treść PDF dostępna tylko dla zalogowanych użytkowników.</p>
+        <a class="btn btn-primary" href="{{ url_for('login', next=request.path if request else url_for('book_details', book_id=book.id)) }}">Zaloguj się, aby zobaczyć PDF</a>
+        <p class="lock-hint">Nie masz konta? <a href="{{ url_for('register') }}">Zarejestruj się</a></p>
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

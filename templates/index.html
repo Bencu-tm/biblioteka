@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Katalog{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Katalog książek</h1>
+  <p class="subtitle">Mamy w ofercie {{ books|length }} tytułów. Kliknij książkę, aby zobaczyć opis, okładkę i podgląd PDF.</p>
+</header>
+
+<section class="book-grid">
+  {% for book in books %}
+  <article class="book-card">
+    <a href="{{ url_for('book_details', book_id=book.id) }}">
+      <img class="cover" src="{{ url_for('static', filename=book.cover) }}" alt="Okładka: {{ book.title }}">
+    </a>
+    <div class="book-card-body">
+      <h2><a href="{{ url_for('book_details', book_id=book.id) }}">{{ book.title }}</a></h2>
+      <p class="author">{{ book.author }} · {{ book.year }}</p>
+      <p class="price">{{ book.price }}</p>
+      <a class="btn btn-primary" href="{{ url_for('book_details', book_id=book.id) }}">Zobacz szczegóły</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

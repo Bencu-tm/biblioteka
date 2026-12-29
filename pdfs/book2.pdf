@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 793 >>
+stream
+BT
+/F1 26 Tf 1 0 0 1 72 770 Tm (Quo Vadis) Tj
+/F1 14 Tf 1 0 0 1 72 740 Tm (Autor: Henryk Sienkiewicz) Tj
+/F1 13 Tf 1 0 0 1 72 700 Tm (Ksiegarnia online - wersja demonstracyjna PDF.) Tj
+/F1 13 Tf 1 0 0 1 72 676 Tm (Ten plik ma dokladnie 3 strony \(na potrzeby testow\).) Tj
+/F1 12 Tf 1 0 0 1 72 640 Tm (Strona 1 - tresc ksiazki \(fragment testowy\).) Tj
+/F1 12 Tf 1 0 0 1 72 614 Tm (Lorem ipsum dolor sit amet, consectetur adipiscing elit.) Tj
+/F1 12 Tf 1 0 0 1 72 588 Tm (Sed do eiusmod tempor incididunt ut labore et dolore.) Tj
+/F1 12 Tf 1 0 0 1 72 562 Tm (Ut enim ad minim veniam, quis nostrud exercitation.) Tj
+/F1 12 Tf 1 0 0 1 72 536 Tm (Duis aute irure dolor in reprehenderit in voluptate.) Tj
+/F1 12 Tf 1 0 0 1 72 510 Tm (Excepteur sint occaecat cupidatat non proident, sunt in.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 365 >>
+stream
+BT
+/F1 22 Tf 1 0 0 1 72 770 Tm (Strona 2 z 3) Tj
+/F1 12 Tf 1 0 0 1 72 730 Tm (To srodek pliku PDF. Widac go tylko po zalogowaniu.) Tj
+/F1 12 Tf 1 0 0 1 72 704 Tm (Kolejny akapit tekstu demonstracyjnego.) Tj
+/F1 12 Tf 1 0 0 1 72 678 Tm (Jeszcze jeden wiersz, zeby strona nie byla pusta.) Tj
+/F1 12 Tf 1 0 0 1 72 652 Tm (I jeszcze troche tresci na test ukladu.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 251 >>
+stream
+BT
+/F1 22 Tf 1 0 0 1 72 770 Tm (Strona 3 z 3 - koniec) Tj
+/F1 12 Tf 1 0 0 1 72 730 Tm (Ostatnia strona pliku PDF.) Tj
+/F1 12 Tf 1 0 0 1 72 704 Tm (Dziekujemy za przetestowanie dostepu do PDF-ow.) Tj
+/F1 14 Tf 1 0 0 1 72 660 Tm (KONIEC DOKUMENTU) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000001097 00000 n 
+0000001223 00000 n 
+0000001639 00000 n 
+0000001765 00000 n 
+0000002067 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2137
+%%EOF
